@@ -1,0 +1,134 @@
+/* Estilos de la pagina de detalle de un cafe */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.backLink {
+  align-self: flex-start;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.backLink:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eyebrowRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+
+.origin {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.roastBadge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: #eedad0;
+  color: #7d3820;
+  font-weight: 600;
+}
+
+.favoriteTag {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.title {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+/* Cuadricula de datos tecnicos del cafe */
+.specs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.specItem {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.specLabel {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.specValue {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.sectionTitle {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.notes {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.noteChip {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .card {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

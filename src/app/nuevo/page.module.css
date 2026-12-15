@@ -1,0 +1,34 @@
+/* Disposicion de la pagina de alta de nuevo cafe */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.backLink {
+  align-self: flex-start;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.backLink:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  color: var(--muted);
+}

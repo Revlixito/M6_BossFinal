@@ -1,69 +1,88 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+// Pagina principal del catalogo de cafes (Server Component con renderizado dinamico)
+import Link from 'next/link';
+import { getAllCoffees } from '@/lib/coffees';
+import CoffeeFilters from '@/components/CoffeeFilters';
+import CoffeeCard from '@/components/CoffeeCard';
+import styles from './page.module.css';
 
-export default function Home() {
+// Fuerza renderizado dinamico para reflejar altas, ediciones y borrados al instante
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage({ searchParams }) {
+  const query = await searchParams;
+  const roast = typeof query?.roast === 'string' ? query.roast : 'Todos';
+  const q = typeof query?.q === 'string' ? query.q : '';
+
+  // Carga el catalogo completo para las estadisticas y el listado filtrado para la cuadricula
+  const [allCoffees, coffees] = await Promise.all([
+    getAllCoffees(),
+    getAllCoffees({ roast, q }),
+  ]);
+
+  const totalCount = allCoffees.length;
+  const favoritesCount = allCoffees.filter((item) => item.favorite).length;
+  const averageRating =
+    totalCount > 0
+      ? (allCoffees.reduce((acc, item) => acc + item.rating, 0) / totalCount).toFixed(1)
+      : '0.0';
+
+  const hasFilters = Boolean(q.trim()) || (roast && roast !== 'Todos');
+
   return (
     <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+      <section className={styles.hero}>
+        <div className={styles.heroText}>
+          <h1 className={styles.title}>Catálogo de cafés de especialidad</h1>
+          <p className={styles.subtitle}>
+            Registra tus orígenes favoritos, consulta sus notas de cata y guarda tu valoración.
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className={styles.stats} aria-label="Resumen del catálogo">
+          <div className={styles.statCard}>
+            <span className={styles.statValue}>{totalCount}</span>
+            <span className={styles.statLabel}>Cafés</span>
+          </div>
+          <div className={styles.statCard}>
+            <span className={styles.statValue}>{favoritesCount}</span>
+            <span className={styles.statLabel}>Favoritos</span>
+          </div>
+          <div className={styles.statCard}>
+            <span className={styles.statValue}>★ {averageRating}</span>
+            <span className={styles.statLabel}>Nota media</span>
+          </div>
         </div>
-      </main>
+      </section>
+
+      <CoffeeFilters key={`${roast}-${q}`} initialRoast={roast} initialQuery={q} />
+
+      <section aria-label="Listado de cafés">
+        {hasFilters && (
+          <p className={styles.resultInfo}>
+            Mostrando {coffees.length} resultado{coffees.length === 1 ? '' : 's'}
+            {roast !== 'Todos' ? ` · Tueste ${roast}` : ''}
+            {q.trim() ? ` · Búsqueda "${q.trim()}"` : ''}
+          </p>
+        )}
+
+        {coffees.length > 0 ? (
+          <div className={styles.grid}>
+            {coffees.map((coffee) => (
+              <CoffeeCard key={coffee.id} coffee={coffee} />
+            ))}
+          </div>
+        ) : (
+          <div className={styles.empty}>
+            <h2 className={styles.emptyTitle}>No hay cafés que coincidan</h2>
+            <p className={styles.emptyText}>
+              Prueba con otro término de búsqueda o limpia los filtros activos.
+            </p>
+            <Link href="/" className="btn btn-secondary">
+              Ver todo el catálogo
+            </Link>
+          </div>
+        )}
+      </section>
     </div>
   );
 }

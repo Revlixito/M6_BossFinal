@@ -1,0 +1,55 @@
+/* Bloque de barras sensoriales en la ficha del cafe */
+.wrapper {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.heading {
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.score {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Fondo de la barra de progreso */
+.track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background-color: var(--border);
+  overflow: hidden;
+}
+
+/* Relleno proporcional de 1 a 5 */
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--accent);
+}
