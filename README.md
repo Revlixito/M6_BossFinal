@@ -36,10 +36,8 @@ M6_BossFinal/
 │   │   ├── CoffeeFilters.js       # Client: buscador y selector de tueste
 │   │   ├── CoffeeForm.js          # Client: formulario accesible de creación
 │   │   └── SensoryProfile.js      # Server: barras de Acidez, Cuerpo y Dulzor
-│   └── lib/
-│       └── coffees.js             # Capa de datos en servidor (fs/promises + validación)
-└── tests/
-    └── coffees.test.mjs           # Tests automáticos con node:test
+    └── lib/
+        └── coffees.js             # Capa de datos en servidor (fs/promises + validación)
 ```
 
 ## Frontera Server vs Client Components
@@ -76,13 +74,10 @@ npm run dev
 # Comprobar reglas de ESLint
 npm run lint
 
-# Ejecutar tests automáticos de la API y validación
-npm test
-
 # Compilar para producción
 npm run build
 ```
 
 ## Declaración de uso de IA
 
-Este proyecto se ha desarrollado con apoyo de herramientas de asistencia por IA para acelerar la escritura de la estructura inicial, componentes, estilos CSS Modules, pruebas automáticas con `node:test` y documentación. Todo el código ha sido revisado, simplificado y verificado mediante `npm run lint`, `npm test` y `npm run build` asegurando su alineación con Next.js 16 (App Router) y JavaScript puro sin dependencias externas adicionales.
+Este proyecto se ha desarrollado con apoyo de herramientas de asistencia por IA para acelerar la escritura de la estructura inicial, componentes, estilos CSS Modules y documentación. Todo el código ha sido revisado, simplificado y verificado mediante `npm run lint` y `npm run build` asegurando su alineación con Next.js 16 (App Router) y JavaScript puro sin dependencias externas adicionales.
